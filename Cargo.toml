@@ -1,0 +1,45 @@
+[package]
+name = "jepa-coder"
+version = "0.1.0"
+edition = "2021"
+description = "Code-JEPA: CPU-trainable Joint Embedding Predictive Architecture for code generation in Rust"
+license = "MIT"
+repository = "https://github.com/Gonzih/jepa-coder"
+
+[[bin]]
+name = "jepa-coder"
+path = "src/main.rs"
+
+[dependencies]
+# Core ML framework — NdArray backend = pure Rust, no C++ deps
+# Autodiff feature enables backpropagation
+burn = { version = "0.16", features = ["ndarray", "autodiff"] }
+burn-ndarray = "0.16"
+
+# Random number generation for masking and data generation
+rand = { version = "0.8", features = ["small_rng"] }
+rand_distr = "0.4"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Serialization (model checkpoints, configs)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Progress bar for training
+indicatif = "0.17"
+
+# Float ordering utilities
+ordered-float = "4"
+
+[profile.release]
+opt-level = 3
+lto = true
+
+[profile.dev]
+opt-level = 1
